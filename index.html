@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixeur pour Windows</title>
+<meta name="description" content="Un égaliseur, des effets de voix et une soundboard, branchés directement dans Windows. Essaie l’égaliseur dans la page.">
+<meta name="theme-color" content="#ff6a3d">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="haut">
+  <a class="marque" href="#egaliseur"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0c0c0e"/><g fill="#fff"><path opacity=".55" d="M25.5 20h7v60h-7zM46.5 20h7v60h-7zM67.5 20h7v60h-7z"/><circle cx="29" cy="36" r="9.5"/><circle cx="50" cy="64" r="9.5"/><circle cx="71" cy="44" r="9.5"/></g></svg>Mixeur</a>
+  <nav aria-label="Sections">
+    <a href="#voix">Voix</a>
+    <a href="#soundboard">Soundboard</a>
+    <a href="#appli">L’appli</a>
+    <a href="#installer">Installer</a>
+  </nav>
+</header>
+
+<main>
+<section class="egaliseur" id="egaliseur">
+  <div class="intro">
+    <h1>Un égaliseur, des effets de voix et une soundboard, branchés directement dans Windows.</h1>
+    <p>Celui-ci fonctionne. Mets la musique et tire sur les boutons blancs.</p>
+  </div>
+  <div class="scene" id="scene">
+    <canvas id="courbe" aria-hidden="true"></canvas>
+  </div>
+  <div class="commandes">
+    <div class="lecture">
+      <button id="lire" class="lire" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-lire" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg>
+        <span>Mettre la musique</span>
+      </button>
+      <button id="sans" class="sans" aria-pressed="false">Écouter sans Mixeur</button>
+    </div>
+    <div>
+      <div class="reglages" id="reglages" role="group" aria-label="Préréglages musique"></div>
+      <p class="indice" id="indice" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="voix bande" id="voix">
+  <div class="texte">
+    <h2>Sept voix de rechange</h2>
+    <p>Les effets se règlent une fois et s’entendent partout où ton micro passe : Discord, OBS, un jeu. Ils tiennent même quand Mixeur est fermé.</p>
+  </div>
+  <ul class="mots" id="mots"></ul>
+</section>
+
+<section class="bruit" id="bruit">
+  <div class="texte bande">
+    <h2>Le clavier reste chez toi</h2>
+    <p>Mixeur reconnaît la voix et retire le reste : ventilo, souffle, touches, clics de souris. Entre deux phrases, il ferme la porte.</p>
+  </div>
+  <div class="onde">
+    <canvas id="onde" aria-hidden="true"></canvas>
+    <span class="cote brut">Ton micro</span><span class="cote propre">Ce que les autres entendent</span>
+    <i class="rail" aria-hidden="true"></i>
+    <input id="partage" type="range" min="4" max="96" value="46" aria-label="Déplacer la limite entre le son brut et le son nettoyé">
+  </div>
+  <p class="note bande">Onde dessinée pour illustrer l’effet, pas un enregistrement.</p>
+</section>
+
+<section class="board bande" id="soundboard">
+  <div class="texte">
+    <h2>Appuie, tout le vocal l’entend</h2>
+    <p>Glisse tes MP3, WAV, OGG ou FLAC dans Mixeur et donne-leur un raccourci. Il répond même en pleine partie, fenêtre réduite.</p>
+    <p>Tu peux aussi envoyer Spotify ou ton jeu dans le micro, mélangé à ta voix.</p>
+    <p class="astuce">Ici, clique ou tape de 1 à 8.</p>
+  </div>
+  <div class="touches" id="touches"></div>
+</section>
+
+<section class="appli" id="appli">
+  <div class="texte bande">
+    <h2>À quoi ça ressemble</h2>
+    <p>Un mode simple avec des curseurs, un mode avancé avec huit bandes au dixième de décibel. Et la couleur que tu veux : choisis, la page suit.</p>
+    <div class="couleurs" id="couleurs" role="group" aria-label="Couleur de Mixeur"></div>
+  </div>
+  <div class="captures">
+    <figure><img src="img/egaliseur.png" width="1280" height="811" alt="L’égaliseur de Mixeur en mode avancé, préréglage Grave profond : la courbe et le tableau des bandes"></figure>
+    <figure><img src="img/micro.png" width="1280" height="811" loading="lazy" alt="La page Micro de Mixeur : suppression de bruit, autotune, hauteur, robot et radio"></figure>
+  </div>
+</section>
+
+<section class="installer bande" id="installer">
+  <div class="texte">
+    <h2>Avant d’installer</h2>
+    <a class="telecharger" href="https://github.com/zlatan53/mixeur-releases/releases/latest/download/MixeurSetup.exe">Télécharger pour Windows</a>
+    <p class="petit">Environ 13 Mo. <a href="https://github.com/zlatan53/mixeur-releases/releases">Toutes les versions</a></p>
+  </div>
+  <dl>
+    <div><dt>Le son se coupe une seconde</dt><dd>Quand tu branches Mixeur sur un casque ou un micro, Windows demande ton accord puis relance son service audio.</dd></div>
+    <div><dt>Windows peut se méfier</dt><dd>L’installateur n’a pas de certificat Microsoft, un avertissement peut donc s’afficher au premier lancement. Les mises à jour, elles, sont signées et vérifiées par Mixeur.</dd></div>
+    <div><dt>Les effets Realtek ou Nahimic se mettent en pause</dt><dd>Seulement sur les périphériques où tu actives Mixeur. Ils reviennent quand tu le retires.</dd></div>
+    <div><dt>Tout s’enlève</dt><dd>La désinstallation remet les réglages audio de Windows comme ils étaient. Tu choisis de garder ou d’effacer les tiens.</dd></div>
+    <div><dt>Ce qui doit rester ouvert</dt><dd>L’égaliseur et les effets de voix marchent sans la fenêtre. La soundboard et le partage d’applis ont besoin de Mixeur, caché près de l’horloge.</dd></div>
+    <div><dt>Quel Windows</dt><dd>Windows 11, ou Windows 10 à partir de la version 2004 pour envoyer le son d’une appli dans le micro.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="bande"><span>Mixeur</span><a href="#egaliseur">Retour à l’égaliseur</a></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
