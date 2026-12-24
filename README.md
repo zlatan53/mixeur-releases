@@ -7,6 +7,8 @@
 - Soundboard avec raccourcis (MP3, WAV, OGG, FLAC).
 - Un mode simple avec des curseurs, un mode avancé à huit bandes.
 
+![L'égaliseur de Mixeur en mode avancé](images/egaliseur.png)
+
 ## Installer
 
 Télécharger `MixeurSetup.exe` depuis la [dernière version](https://github.com/zlatan53/mixeur-releases/releases/latest), puis le lancer.
