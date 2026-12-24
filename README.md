@@ -9,6 +9,8 @@
 
 ![L'égaliseur de Mixeur en mode avancé](images/egaliseur.png)
 
+![Les effets de voix de Mixeur](images/micro.png)
+
 ## Installer
 
 Télécharger `MixeurSetup.exe` depuis la [dernière version](https://github.com/zlatan53/mixeur-releases/releases/latest), puis le lancer.
